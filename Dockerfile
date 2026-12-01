@@ -15,4 +15,4 @@ COPY webapp/ /app/
 RUN python manage.py collectstatic --noinput || true
 
 EXPOSE 7860
-CMD ["sh", "-c", "python manage.py migrate --noinput && gunicorn dog_disease_project.wsgi:application --bind 0.0.0.0:${PORT:-7860} --workers 1 --timeout 180"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && (python manage.py seed_doctors || true) && gunicorn dog_disease_project.wsgi:application --bind 0.0.0.0:${PORT:-7860} --workers 1 --timeout 180"]
