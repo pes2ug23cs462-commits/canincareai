@@ -102,11 +102,15 @@ WSGI_APPLICATION = "dog_disease_project.wsgi.application"
 
 # Database
 
+# Use a persistent database in production (set DATABASE_URL, e.g. Render Postgres).
+# Falls back to local SQLite for development when DATABASE_URL is not set.
+import dj_database_url
+
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+    )
 }
 
 
